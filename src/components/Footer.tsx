@@ -108,7 +108,7 @@ export function Footer() {
             >
               Bluluma
             </a>
-          </p>
+          {" "}<span className="block mt-1 opacity-80" data-concept-note>Design concept for portfolio purposes only. Not the official website of Oviedo Properties.</span></p>
           <div className="text-[11px] text-white/55 flex gap-5">
             <span>Privacy Policy</span>
             <span>Terms of Use</span>
