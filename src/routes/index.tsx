@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, CheckCircle2, Star, Search, ClipboardList, Hammer, Key } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { TrustBar } from "@/components/Sections";
+import { HeroCover } from "@/components/HeroCover";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SITE } from "@/lib/site";
 import { PROJECTS, sortProjects } from "@/lib/projects";
@@ -41,60 +42,8 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   return (
     <SiteLayout>
-      {/* HERO — full bleed editorial */}
-      <section className="relative min-h-[100svh] flex items-end overflow-hidden bg-primary text-white">
-        <div
-          className="absolute inset-0 bg-cover bg-center scale-105"
-          style={{ backgroundImage: `url(${HERO_IMG})` }}
-          aria-hidden
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/85"
-          aria-hidden
-        />
-
-        <div className="container-wide relative pb-16 md:pb-24 pt-32 w-full">
-          <div className="max-w-4xl anim-fade-up">
-            <p className="eyebrow !text-[var(--gold)] before:!bg-[var(--gold)]">
-              Surrey · British Columbia
-            </p>
-            <h1 className="mt-7 font-heading text-[44px] sm:text-6xl md:text-7xl lg:text-[96px] leading-[1.0] tracking-tight">
-              Crafting quality.<br />
-              <span className="italic text-[var(--gold)]">Creating legacy.</span>
-            </h1>
-            <p className="mt-7 max-w-xl text-base md:text-lg text-white/80 leading-relaxed">
-              Premium residential, commercial, and rental real estate — designed,
-              built, and managed by one trusted Surrey-based team.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Link to="/contact" className="btn-gold">
-                Book Consultation <ArrowUpRight className="w-4 h-4" />
-              </Link>
-              <Link to="/residential" className="btn-ghost-light">
-                Explore Portfolio
-              </Link>
-            </div>
-
-            {/* Trust pill */}
-            <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 text-white/75">
-              <div className="flex items-center gap-1.5">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-[var(--gold)] text-[var(--gold)]" />
-                ))}
-              </div>
-              <span className="text-xs tracking-[0.16em] uppercase">
-                Trusted by 200+ Homeowners & Tenants
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="hidden md:flex absolute bottom-6 right-6 items-center gap-3 text-white/60 text-[10px] tracking-[0.3em] uppercase rotate-90 origin-bottom-right">
-          Scroll
-          <span className="w-12 h-px bg-white/40" />
-        </div>
-      </section>
+      {/* HERO — Hero工廠 H10 editorial cover slider */}
+      <HeroCover />
 
       <TrustBar />
 
