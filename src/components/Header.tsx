@@ -52,7 +52,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-9" aria-label="Primary">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-9" aria-label="Primary">
           {NAV.map((item) => (
             <Link
               key={item.to}

@@ -195,7 +195,7 @@ function HomePage() {
               loading="lazy"
               className="w-full h-auto object-cover aspect-[4/5]"
             />
-            <div className="hidden md:flex flex-col absolute -bottom-10 -right-10 bg-[var(--gold)] text-[var(--gold-foreground)] p-7 max-w-[240px]">
+            <div className="hidden md:flex flex-col absolute -bottom-10 right-4 lg:-right-10 bg-[var(--gold)] text-[var(--gold-foreground)] p-7 max-w-[240px]">
               <p className="font-heading text-5xl leading-none">100%</p>
               <p className="text-xs mt-3 tracking-[0.14em] uppercase font-semibold">
                 In-House Construction & Management
