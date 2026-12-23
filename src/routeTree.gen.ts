@@ -9,175 +9,68 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ResidentialRouteImport } from './routes/residential'
-import { Route as RentalRouteImport } from './routes/rental'
-import { Route as CustomerCareRouteImport } from './routes/customer-care'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CompanyRouteImport } from './routes/company'
-import { Route as CommercialRouteImport } from './routes/commercial'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ApiContactRouteImport } from './routes/api/contact'
 
-const ResidentialRoute = ResidentialRouteImport.update({
-  id: '/residential',
-  path: '/residential',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RentalRoute = RentalRouteImport.update({
-  id: '/rental',
-  path: '/rental',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CustomerCareRoute = CustomerCareRouteImport.update({
-  id: '/customer-care',
-  path: '/customer-care',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CompanyRoute = CompanyRouteImport.update({
-  id: '/company',
-  path: '/company',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CommercialRoute = CommercialRouteImport.update({
-  id: '/commercial',
-  path: '/commercial',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
-  id: '/projects/$slug',
-  path: '/projects/$slug',
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiContactRoute = ApiContactRouteImport.update({
+  id: '/api/contact',
+  path: '/api/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/commercial': typeof CommercialRoute
-  '/company': typeof CompanyRoute
-  '/contact': typeof ContactRoute
-  '/customer-care': typeof CustomerCareRoute
-  '/rental': typeof RentalRoute
-  '/residential': typeof ResidentialRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/contact': typeof ApiContactRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/commercial': typeof CommercialRoute
-  '/company': typeof CompanyRoute
-  '/contact': typeof ContactRoute
-  '/customer-care': typeof CustomerCareRoute
-  '/rental': typeof RentalRoute
-  '/residential': typeof ResidentialRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/contact': typeof ApiContactRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/commercial': typeof CommercialRoute
-  '/company': typeof CompanyRoute
-  '/contact': typeof ContactRoute
-  '/customer-care': typeof CustomerCareRoute
-  '/rental': typeof RentalRoute
-  '/residential': typeof ResidentialRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/contact': typeof ApiContactRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/commercial'
-    | '/company'
-    | '/contact'
-    | '/customer-care'
-    | '/rental'
-    | '/residential'
-    | '/projects/$slug'
+  fullPaths: '/' | '/robots.txt' | '/sitemap.xml' | '/api/contact'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/commercial'
-    | '/company'
-    | '/contact'
-    | '/customer-care'
-    | '/rental'
-    | '/residential'
-    | '/projects/$slug'
-  id:
-    | '__root__'
-    | '/'
-    | '/commercial'
-    | '/company'
-    | '/contact'
-    | '/customer-care'
-    | '/rental'
-    | '/residential'
-    | '/projects/$slug'
+  to: '/' | '/robots.txt' | '/sitemap.xml' | '/api/contact'
+  id: '__root__' | '/' | '/robots.txt' | '/sitemap.xml' | '/api/contact'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  CommercialRoute: typeof CommercialRoute
-  CompanyRoute: typeof CompanyRoute
-  ContactRoute: typeof ContactRoute
-  CustomerCareRoute: typeof CustomerCareRoute
-  RentalRoute: typeof RentalRoute
-  ResidentialRoute: typeof ResidentialRoute
-  ProjectsSlugRoute: typeof ProjectsSlugRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiContactRoute: typeof ApiContactRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/residential': {
-      id: '/residential'
-      path: '/residential'
-      fullPath: '/residential'
-      preLoaderRoute: typeof ResidentialRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/rental': {
-      id: '/rental'
-      path: '/rental'
-      fullPath: '/rental'
-      preLoaderRoute: typeof RentalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/customer-care': {
-      id: '/customer-care'
-      path: '/customer-care'
-      fullPath: '/customer-care'
-      preLoaderRoute: typeof CustomerCareRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/company': {
-      id: '/company'
-      path: '/company'
-      fullPath: '/company'
-      preLoaderRoute: typeof CompanyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/commercial': {
-      id: '/commercial'
-      path: '/commercial'
-      fullPath: '/commercial'
-      preLoaderRoute: typeof CommercialRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -185,11 +78,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$slug': {
-      id: '/projects/$slug'
-      path: '/projects/$slug'
-      fullPath: '/projects/$slug'
-      preLoaderRoute: typeof ProjectsSlugRouteImport
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/contact': {
+      id: '/api/contact'
+      path: '/api/contact'
+      fullPath: '/api/contact'
+      preLoaderRoute: typeof ApiContactRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -197,13 +104,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  CommercialRoute: CommercialRoute,
-  CompanyRoute: CompanyRoute,
-  ContactRoute: ContactRoute,
-  CustomerCareRoute: CustomerCareRoute,
-  RentalRoute: RentalRoute,
-  ResidentialRoute: ResidentialRoute,
-  ProjectsSlugRoute: ProjectsSlugRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiContactRoute: ApiContactRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

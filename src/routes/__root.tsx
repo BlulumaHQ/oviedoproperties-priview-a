@@ -1,62 +1,97 @@
-import { Outlet, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
-import { SiteLayout } from "@/components/SiteLayout";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  Outlet,
+  createRootRouteWithContext,
+  useRouter,
+  HeadContent,
+  Scripts,
+  type ErrorComponentProps,
+} from "@tanstack/react-router";
+import type { ReactNode } from "react";
+
 import appCss from "../styles.css?url";
+import { Layout, Loader } from "@/components/site-chrome";
+import { NotFound } from "@/components/not-found";
+import { PREVIEW_MODE, SITE_LANG, SITE_NAME } from "@/lib/site";
+import { PreviewGuard } from "@/components/preview-guard";
 
 function NotFoundComponent() {
   return (
-    <SiteLayout>
-      <div className="container-wide section-pad text-center">
-        <p className="eyebrow justify-center">404</p>
-        <h1 className="font-heading text-5xl md:text-7xl mt-4">Page not found</h1>
-        <p className="mt-4 text-muted-foreground">The page you are looking for doesn't exist.</p>
-        <a href="/" className="btn-primary mt-8 inline-flex">Return Home</a>
-      </div>
-    </SiteLayout>
+    <Layout>
+      <NotFound />
+    </Layout>
   );
 }
 
-export const Route = createRootRoute({
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
+  console.error(error);
+  const router = useRouter();
+  return (
+    <div className="flex min-h-screen items-center justify-center px-4 text-center">
+      <div>
+        <h1 className="text-xl font-semibold">This page didn't load</h1>
+        <button
+          className="mt-4 underline"
+          onClick={() => {
+            router.invalidate();
+            reset();
+          }}
+        >
+          Try again
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // Never put og:image here — only the homepage carries the share image.
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "author", content: "Oviedo Properties" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { title: "Oviedo Properties" },
-      { property: "og:title", content: "Oviedo Properties" },
-      { name: "twitter:title", content: "Oviedo Properties" },
-      { name: "description", content: "SwiftLift Conversion Pro rebuilds websites with a conversion-focused layout." },
-      { property: "og:description", content: "SwiftLift Conversion Pro rebuilds websites with a conversion-focused layout." },
-      { name: "twitter:description", content: "SwiftLift Conversion Pro rebuilds websites with a conversion-focused layout." },
-      { property: "og:image", content: "/og-image.jpg" },
-      { name: "twitter:image", content: "/og-image.jpg" },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: SITE_NAME },
+      ...(PREVIEW_MODE ? [{ name: "robots", content: "noindex, nofollow" }] : []),
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
-      },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,
-  component: () => <Outlet />,
+  component: RootComponent,
   notFoundComponent: NotFoundComponent,
+  errorComponent: ErrorComponent,
 });
 
-function RootShell({ children }: { children: React.ReactNode }) {
+// Loader runs once per session and never for reduced motion. Set before first paint, so no flash.
+const LOADER_JS = `try{if(!sessionStorage.ovld&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.ovld=1;document.documentElement.classList.add("ld")}}catch(e){}`;
+
+function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang={SITE_LANG} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: LOADER_JS }} />
         <HeadContent />
       </head>
       <body>
+        <Loader />
         {children}
         <Scripts />
       </body>
     </html>
+  );
+}
+
+function RootComponent() {
+  const { queryClient } = Route.useRouteContext();
+  return (
+    <QueryClientProvider client={queryClient}>
+      <Outlet />
+      {PREVIEW_MODE && <PreviewGuard />}
+    </QueryClientProvider>
   );
 }
