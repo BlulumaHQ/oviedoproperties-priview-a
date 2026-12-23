@@ -5,7 +5,7 @@ import { PREVIEW_OWNER } from "@/lib/preview";
 import { FACTS, MENU } from "@/lib/facts";
 import { MARK, MARK_VIEWBOX } from "@/lib/logo-paths";
 import { FakeLink } from "@/components/fake-link";
-import { Logo, Wordmark } from "@/components/logo";
+import { Logo } from "@/components/logo";
 
 // Header logo (品味總管 §1): mark 54px desktop / 40px phone + wordmark, shrink-0. Menu button holds only the pages.
 export function SiteHeader() {
@@ -108,7 +108,7 @@ export function SiteFooter() {
             <p className="mt-2 font-display text-[24px]">{FACTS.name}</p>
             <p className="text-fog">{FACTS.tagline}</p>
           </div>
-          <div className={`${cell} grid grid-cols-2 gap-5 border-b md:block md:border-b-0 md:border-r`}>
+          <div className={`${cell} grid gap-5 border-b sm:grid-cols-2 md:block md:border-b-0 md:border-r`}>
             <div>
               <p className="kicker text-fog">Office</p>
               <a href={FACTS.mapUrl} target="_blank" rel="noopener" className="mt-2 block no-underline hover:text-flare">{FACTS.street}<br />{FACTS.city}<br />{FACTS.postal}</a>
@@ -133,11 +133,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* giant wordmark, cut by the bottom edge */}
-      <div className="wrap relative mt-12 select-none text-paper/15" aria-hidden="true">
-        <Wordmark className="h-auto w-full translate-y-[24%]" />
-      </div>
-      <div className="relative border-t border-paper/15 bg-navy">
+      <div className="relative mt-12 border-t border-paper/15 bg-navy">
         <div className="wrap flex flex-col gap-1.5 py-5 text-[14px] text-fog md:flex-row md:flex-wrap md:justify-between">
           <span>© {year} {FACTS.name}. All rights reserved.</span>
           <span>Design concept for portfolio purposes only. Not the official website of Oviedo Properties.</span>

@@ -216,7 +216,7 @@ export function Hero() {
                   <div data-in className="mb-5 flex items-center gap-3 text-quiet max-md:hidden">
                     <span className="kicker">Sheet A-001</span><span className="h-px w-16 bg-ink/30" /><span className="kicker">Oviedo Properties</span>
                   </div>
-                  <p data-in className="kicker text-rust-d">{s.eyebrow}</p>
+                  <p data-in className="kicker text-rust-d max-md:inline-block max-md:bg-vellum/90 max-md:px-1.5 max-md:py-0.5">{s.eyebrow}</p>
                   <h1 data-title className="mt-3 text-[clamp(36px,9.4vw,46px)] text-ink md:mt-4 md:text-[58px] lg:text-[min(72px,8.4svh)]">
                     {s.title} <em className="not-italic text-navy">{s.accent}</em>
                   </h1>
